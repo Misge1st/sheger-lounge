@@ -1378,6 +1378,29 @@ async function handler(req) {
     }).length;
     return json({ pending });
   }
+  if (path.endsWith("/orders/status") && req.method === "POST") {
+    const body = await req.json().catch(function() {
+      return {};
+    });
+    const id = Number(body && body.id);
+    const phone = String(body && body.phone || "").replace(/\D/g, "").slice(-9);
+    if (!id || phone.length < 9) return json({ error: "Add the order number and phone number." }, 400);
+    const data = await loadOrders(store);
+    const order = data.orders.find(function(row) {
+      return row.id === id;
+    });
+    const saved = order ? String(order.customer && order.customer.phone || "").replace(/\D/g, "").slice(-9) : "";
+    if (!order || saved !== phone) return json({ error: "We could not find that order." }, 404);
+    return json({
+      id: order.id,
+      status: order.status,
+      createdAt: order.createdAt,
+      total: order.total,
+      items: (order.items || []).reduce(function(sum, row) {
+        return sum + (Number(row.qty) || 0);
+      }, 0)
+    });
+  }
   if (path.endsWith("/orders") && req.method === "GET") {
     const gate = authorized(req);
     if (gate === "missing") return json({ error: "Set ADMIN_PASSWORD in the Netlify site settings, then publish again." }, 503);

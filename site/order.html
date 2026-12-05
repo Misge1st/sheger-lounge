@@ -1,141 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#B84A27">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d0b">
 <script>
 (function () {
+  var root = document.documentElement;
+  root.classList.remove("no-js");
   try {
     var saved = localStorage.getItem("elo-theme");
     var theme = saved === "dark" || saved === "light" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (e) {}
+    root.setAttribute("data-theme", theme);
+  } catch (e) {
+    root.setAttribute("data-theme", "light");
+  }
 })();
 </script>
 <meta name="robots" content="noindex">
 <title>Order Online — Elo Restaurant</title>
+<meta name="description" content="Order Elo Restaurant for delivery in Addis Ababa. Pay cash on delivery or with Telebirr.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261125g">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=20261205b">
 </head>
-<body class="order-page">
-<header class="site-header" id="site-header">
-  <a class="brand-link" href="index.html">
-    <img src="elo-logo-clean.png" alt="">
-    <span>Elo</span>
-  </a>
-  <a class="order-back" href="index.html">Back to website</a>
-  <button class="theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
-    <span class="theme-track" aria-hidden="true">
-      <span class="theme-sun"></span>
-      <span class="theme-moon"></span>
-      <span class="theme-knob"></span>
-    </span>
-  </button>
-</header>
-<section class="band" id="order">
-  <div class="band-inner">
-    <div class="menu-shell">
-      <div class="menu-head reveal">
-        <p class="band-kicker">Delivery</p>
-        <h2 class="band-title">Order Online</h2>
-        <p class="band-lede">Choose a dish and tap Add. Your order is sent when you finish checkout.</p>
-      </div>
+<body class="page-order">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5c.8-8.6 6-14 15-15-.6 9.4-6.4 14.4-15 15z"/><path d="M4.5 19.5l8-8"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2H18v3"/><path d="M3.5 7.5v10.5a2 2 0 0 0 2 2h15V8.5h-15a2 2 0 0 1-2-1z"/><circle cx="16.2" cy="14.2" r="1.2"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><path d="M6.5 3v6.5a2 2 0 0 0 2 2V21M10.5 3v6.5a2 2 0 0 1-2 2M8.5 3v5.5"/><path d="M16.5 21v-8.5m0 0c-1.9 0-3-2.4-3-4.8s1.1-4.7 3-4.7 3 2.3 3 4.7-1.1 4.8-3 4.8z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3 3-3 3"/><path d="M4 11.5v-1a5 5 0 0 1 5-5h11"/><path d="M7 21.5l-3-3 3-3"/><path d="M20 12.5v1a5 5 0 0 1-5 5H4"/></symbol>
+  <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/></symbol>
+</svg>
 
-      <div class="dock">
-        <nav class="tabs" role="tablist" aria-label="Menu type">
+<a class="skip-link" href="#catalog">Skip to the menu</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="Elo Restaurant home">
+      <img src="img/logo-220.png" width="220" height="119" alt="Elo Restaurant">
+    </a>
+    <a class="header-back" href="index.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Back to website</span></a>
+    <div class="header-actions">
+      <button class="theme-switch" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="ts-icons" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg><svg class="icon"><use href="#i-moon"/></svg></span>
+        <span class="ts-knob" aria-hidden="true"></span>
+      </button>
+      <button class="cart-btn" type="button" id="cart-open" aria-label="Open your order, 0 items">
+        <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="label">Your order</span>
+        <b id="cart-count">0</b>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="order-hero is-dark grain">
+    <div class="wrap order-hero-grid">
+      <div>
+        <p class="kicker">Order online</p>
+        <h1>Order <em>for delivery.</em></h1>
+        <p class="lede">Choose your dishes, share your location and pay cash or Telebirr. You can follow your order right here.</p>
+        <a class="fast-note" id="fast-note" href="#cat-fasting" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+          <span id="fast-note-text"></span>
+        </a>
+      </div>
+      <ul class="order-facts">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>Delivery <span data-fee>100</span>&nbsp;ETB</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>Cash or Telebirr</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+251909499994" data-tel="0" data-tel-text="0">0909499994</a></li>
+      </ul>
+    </div>
+    <div class="tibeb" aria-hidden="true"></div>
+  </section>
+
+  <div class="wrap">
+    <section class="track" id="track" hidden aria-live="polite" aria-label="Your last order"></section>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="wrap">
+      <div class="toolbar-row">
+        <div class="seg" role="tablist" aria-label="Food or drinks">
           <button type="button" role="tab" id="tab-food" aria-controls="food" aria-selected="true">Food</button>
           <button type="button" role="tab" id="tab-drinks" aria-controls="drinks" aria-selected="false">Drinks</button>
-        </nav>
+        </div>
         <form class="search" id="menu-search" role="search">
-          <label class="sr" for="q">Search the menu</label>
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="q">Search the menu</label>
           <input id="q" type="search" placeholder="Search food or drinks" autocomplete="off" enterkeyhint="search">
-          <button class="clear" type="button" id="clear-search" hidden>Clear</button>
-          <button type="submit">Search</button>
+          <button class="search-clear" type="button" id="clear-search" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
         </form>
+      </div>
+      <div class="toolbar-row">
         <nav class="cats" id="cats" aria-label="Menu categories"></nav>
       </div>
+    </div>
+  </div>
 
+  <div class="wrap order-layout">
+    <div class="catalog" id="catalog" tabindex="-1">
       <p class="search-status" id="search-status" hidden></p>
-      <div class="menu-panels">
-        <section id="food" role="tabpanel" aria-labelledby="tab-food"></section>
-        <section id="drinks" role="tabpanel" aria-labelledby="tab-drinks" hidden></section>
-      </div>
+      <section id="food" role="tabpanel" aria-labelledby="tab-food"></section>
+      <section id="drinks" role="tabpanel" aria-labelledby="tab-drinks" hidden></section>
     </div>
+
+    <aside class="cart-panel" aria-label="Your order">
+      <div class="cart-panel-head">
+        <h2>Your order</h2>
+        <span id="panel-count">0 items</span>
+      </div>
+      <div class="cart-lines" id="panel-lines"></div>
+      <div class="cart-foot">
+        <div class="totals" id="panel-totals"></div>
+        <button class="btn btn-primary btn-lg btn-block" type="button" id="panel-checkout" disabled>Checkout</button>
+      </div>
+    </aside>
   </div>
-</section>
+</main>
 
-<button class="cart-fab" id="cart-fab" type="button" hidden>Order <b id="cart-count">0</b></button>
-<p class="cart-toast" id="cart-toast" hidden></p>
+<button class="cart-bar" id="cart-bar" type="button" hidden>
+  <span><span id="bar-count">0 items</span><strong id="bar-total">0 ETB</strong></span>
+  <em>View order <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></em>
+</button>
 
-<div class="checkout" id="checkout" hidden>
-  <div class="checkout-card">
-    <div class="checkout-top">
-      <h2 style="margin:0;border:0;padding:0;">Your order</h2>
-      <button type="button" id="checkout-close" aria-label="Close">×</button>
+<div class="drawer" id="checkout" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="drawer-backdrop" id="checkout-backdrop"></div>
+  <div class="drawer-panel">
+    <div class="drawer-head">
+      <div>
+        <h2 id="checkout-title">Checkout</h2>
+        <p>Delivery from Elo Restaurant, Kazanchis</p>
+      </div>
+      <button class="icon-btn" type="button" id="checkout-close" aria-label="Close checkout"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
-    <div id="order-lines"></div>
-    <div id="order-totals"></div>
 
-    <h2>Delivery information</h2>
-    <form id="delivery-form">
-      <label><span>Full name</span><input name="name" required autocomplete="name"></label>
-      <label><span>Phone number</span><input name="phone" required inputmode="tel" autocomplete="tel"></label>
-      <label><span>City</span><input name="city" required value="Addis Ababa"></label>
-      <label><span>Delivery address</span><textarea name="address" required placeholder="Building, street, or landmark"></textarea></label>
-      <div class="loc-box">
-        <p id="map-label">Allow your current location so the driver can find you.</p>
-        <button type="button" id="use-location">Share my current location</button>
-        <a id="map-link" href="#" target="_blank" rel="noopener" hidden>Open my location</a>
+    <form class="drawer-body" id="delivery-form" novalidate>
+      <div class="co-step">
+        <h3 class="co-title"><i>1</i>Your order</h3>
+        <div class="co-lines" id="order-lines"></div>
       </div>
-      <label><span>Delivery instructions (optional)</span><textarea name="note" maxlength="300"></textarea></label>
 
-      <h2>Payment method</h2>
-      <div class="pay">
-        <label><input type="radio" name="payment" value="cash" checked> Cash on Delivery</label>
-        <label><input type="radio" name="payment" value="mobile"> Telebirr</label>
-        <label><input type="radio" name="payment" value="other"> Other</label>
+      <div class="co-step">
+        <h3 class="co-title"><i>2</i>Delivery details</h3>
+        <div class="field-row">
+          <label class="field"><span>Full name</span><input name="name" required autocomplete="name" maxlength="80"></label>
+          <label class="field"><span>Phone number</span><input name="phone" required inputmode="tel" autocomplete="tel" maxlength="24" placeholder="09… or +251…"></label>
+        </div>
+        <label class="field"><span>City</span><input name="city" required value="Addis Ababa" autocomplete="address-level2" maxlength="60"></label>
+        <label class="field"><span>Delivery address</span><textarea name="address" required maxlength="200" placeholder="Area, building, street or a landmark" autocomplete="street-address"></textarea></label>
+        <div class="loc-box" id="loc-box">
+          <p id="map-label"><svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg><span>Share your current location so the driver can find you.</span></p>
+          <div class="loc-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="use-location"><svg class="icon" aria-hidden="true"><use href="#i-locate"/></svg><span>Share my location</span></button>
+            <button type="button" class="text-btn" id="loc-paste-toggle">Paste a map link instead</button>
+            <a id="map-link" href="#" target="_blank" rel="noopener" hidden>Check it on the map</a>
+          </div>
+          <label class="field loc-paste" id="loc-paste" hidden>
+            <span>Google Maps link</span>
+            <input type="url" id="map-paste" inputmode="url" autocomplete="off" placeholder="https://maps.app.goo.gl/…">
+          </label>
+        </div>
+        <label class="field"><span>Delivery instructions <small>(optional)</small></span><textarea name="note" maxlength="300" placeholder="Gate colour, floor, who to ask for…"></textarea></label>
       </div>
-      <p class="pay-note" id="pay-number" hidden>Pay with Telebirr to <a href="tel:+251909051024">0909 05 10 24</a>.</p>
-      <div class="pay-shot" id="pay-shot" hidden>
-        <p>After you pay, attach a screenshot of the Telebirr payment.</p>
-        <label class="shot-btn">
-          <span id="pay-file-label">Add the screenshot</span>
-          <input id="pay-file" name="receipt" type="file" accept="image/*">
-        </label>
-        <img id="pay-preview" alt="Telebirr screenshot" hidden>
+
+      <div class="co-step">
+        <h3 class="co-title"><i>3</i>Payment</h3>
+        <div class="pay-options" role="radiogroup" aria-label="Payment method">
+          <label class="pay-card">
+            <input type="radio" name="payment" value="cash" checked>
+            <span class="pay-dot" aria-hidden="true"></span>
+            <span><strong>Cash on delivery</strong><small>Pay the driver when your food arrives.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-cash"/></svg>
+          </label>
+          <label class="pay-card">
+            <input type="radio" name="payment" value="mobile">
+            <span class="pay-dot" aria-hidden="true"></span>
+            <span><strong>Telebirr</strong><small>Pay now, then attach the screenshot.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-mobile"/></svg>
+          </label>
+          <label class="pay-card">
+            <input type="radio" name="payment" value="other">
+            <span class="pay-dot" aria-hidden="true"></span>
+            <span><strong>Other</strong><small>Tell us how in the delivery instructions.</small></span>
+            <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+          </label>
+        </div>
+        <div class="pay-extra" id="pay-shot" hidden>
+          <div class="pay-number">
+            <div><span>Send the total by Telebirr to</span><strong>0909 05 10 24</strong></div>
+            <button type="button" class="btn btn-outline btn-sm" id="copy-telebirr"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button>
+          </div>
+          <p>After you pay, attach a screenshot of the Telebirr payment.</p>
+          <label class="shot-btn">
+            <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+            <span id="pay-file-label">Add the screenshot</span>
+            <input id="pay-file" name="receipt" type="file" accept="image/*">
+          </label>
+          <img id="pay-preview" alt="Your Telebirr screenshot" hidden>
+        </div>
+        <label class="remember"><input type="checkbox" id="remember-me" checked><span>Remember my name, phone and address on this phone for next time.</span></label>
       </div>
-      <p id="order-status"></p>
-      <button type="submit" id="place-order">Place order</button>
     </form>
-    <button type="button" id="checkout-back" style="margin-top:12px;">Back to menu</button>
+
+    <div class="drawer-foot">
+      <p class="form-status" id="order-status" role="alert"></p>
+      <div class="totals" id="order-totals"></div>
+      <button type="submit" form="delivery-form" class="btn btn-primary btn-lg btn-block" id="place-order">Place order</button>
+    </div>
   </div>
 </div>
 
-<div class="viewer" id="viewer" hidden>
-  <div class="viewer-card">
-    <button class="viewer-x" type="button" aria-label="Close">×</button>
-    <div class="viewer-info" id="viewer-info"></div>
-    <div class="viewer-media" id="viewer-media"></div>
-    <div id="viewer-rate"></div>
-    <button class="viewer-back" type="button">Back to menu</button>
-  </div>
-</div>
-
-<div class="thanks-overlay" id="thanks-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="thanks-title" aria-describedby="thanks-detail">
-  <div class="thanks-dialog">
-    <div class="mark" aria-hidden="true"><img src="elo-logo-clean.png" alt=""></div>
+<div class="thanks" id="thanks" hidden role="dialog" aria-modal="true" aria-labelledby="thanks-title" aria-describedby="thanks-detail">
+  <div class="thanks-card">
+    <div class="thanks-mark" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></div>
     <h2 id="thanks-title">Thank you so much</h2>
-    <p id="thanks-detail"></p>
-    <button type="button" class="ok" id="thanks-ok">OK</button>
+    <p id="thanks-detail">Your order has been sent to Elo.</p>
+    <span class="order-no" id="thanks-no"></span>
+    <div class="btns">
+      <button class="btn btn-primary btn-lg" type="button" id="thanks-ok">Follow my order</button>
+      <a class="btn btn-outline" href="tel:+251909499994" data-tel="0"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Elo</a>
+    </div>
   </div>
 </div>
 
-
-<script src="js/menu.js?v=20261125d"></script>
-<script src="js/order.js?v=20261125f"></script>
-<script src="js/app.js?v=20261125d"></script>
+<script src="js/menu.js?v=20261205b"></script>
+<script src="js/site.js?v=20261205b"></script>
+<script src="js/order.js?v=20261205b"></script>
 </body>
 </html>

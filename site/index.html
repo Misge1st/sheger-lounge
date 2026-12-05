@@ -1,29 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#B84A27">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120d0b">
 <script>
 (function () {
+  var root = document.documentElement;
+  root.classList.remove("no-js");
   try {
     var saved = localStorage.getItem("elo-theme");
     var theme = saved === "dark" || saved === "light" ? saved : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (e) {}
+    root.setAttribute("data-theme", theme);
+  } catch (e) {
+    root.setAttribute("data-theme", "light");
+  }
 })();
 </script>
-<meta name="description" content="Elo Restaurant in Kazanchis, Addis Ababa. Ethiopian food near Urael Church and Sport Park — kitfo, fasting plates, and delivery. Call 0909499994.">
+<title>Elo Restaurant — Ethiopian Restaurant in Kazanchis, Addis Ababa</title>
+<meta name="description" content="Elo Restaurant in Kazanchis, Addis Ababa: kurt, kitfo, shekla, fasting (yetsom) plates and a full bar. Across from Urael Church, next to Sport Park. Order delivery online.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sheger-lounge.netlify.app/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="restaurant">
 <meta property="og:site_name" content="Elo Restaurant">
 <meta property="og:title" content="Elo Restaurant — Kazanchis, Addis Ababa">
-<meta property="og:description" content="Ethiopian dining near Urael Church and Sport Park. Menu, delivery, and phone 0909499994.">
+<meta property="og:description" content="Kurt, kitfo, fasting plates and a full bar in Kazanchis. See the menu and order delivery online.">
 <meta property="og:url" content="https://sheger-lounge.netlify.app/">
-<meta property="og:image" content="https://sheger-lounge.netlify.app/elo-logo-clean.png">
-<meta name="twitter:card" content="summary">
-<title>Elo Restaurant — Kazanchis, Addis Ababa</title>
+<meta property="og:image" content="https://sheger-lounge.netlify.app/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sheger-lounge.netlify.app/img/og-image.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -31,27 +41,65 @@
   "name": "Elo Restaurant",
   "alternateName": ["Sheger Lounge", "Sheger Kurt"],
   "url": "https://sheger-lounge.netlify.app/",
-  "image": "https://sheger-lounge.netlify.app/elo-logo-clean.png",
+  "image": ["https://sheger-lounge.netlify.app/img/og-image.jpg", "https://sheger-lounge.netlify.app/img/dining-room.jpg"],
+  "logo": "https://sheger-lounge.netlify.app/img/logo-520.png",
   "telephone": ["+251909499994", "+251963824782"],
-  "servesCuisine": "Ethiopian",
-  "menu": "https://sheger-lounge.netlify.app/#menu",
-  "hasMap": "https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8",
+  "servesCuisine": ["Ethiopian"],
+  "hasMenu": "https://sheger-lounge.netlify.app/#menu",
+  "currenciesAccepted": "ETB",
+  "paymentAccepted": "Cash, Telebirr",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Kazanchis, in front of Urael Church, near Sport Park",
     "addressLocality": "Addis Ababa",
     "addressCountry": "ET"
   },
-  "sameAs": ["https://www.tiktok.com/@sheger_kurt"]
+  "hasMap": "https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8",
+  "sameAs": ["https://www.tiktok.com/@sheger_kurt"],
+  "potentialAction": {
+    "@type": "OrderAction",
+    "target": "https://sheger-lounge.netlify.app/order.html",
+    "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModeOwnFleet"
+  }
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261125g">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/dining-room.jpg" fetchpriority="high">
+<link rel="stylesheet" href="site.css?v=20261205b">
 </head>
-<body>
+<body class="page-home has-hero has-actionbar">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 3.5h3l1.8 4.6-2.3 1.5a11.5 11.5 0 0 0 6.4 6.4l1.5-2.3 4.6 1.8v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7.5h6M9 11h6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10.2-6.4a1 1 0 0 0 0-1.8L9.5 4.7A1 1 0 0 0 8 5.6z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4.5 19.5c.8-8.6 6-14 15-15-.6 9.4-6.4 14.4-15 15z"/><path d="M4.5 19.5l8-8"/></symbol>
+  <symbol id="i-knife" viewBox="0 0 24 24"><path d="M3.5 20.5l6.5-6.5"/><path d="M10 14l-1.6-1.6 8.4-8.4a2.3 2.3 0 0 1 3.2 3.2L11.6 15.6z"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path d="M7 3h10l-1 7.2a4 4 0 0 1-8 0z"/><path d="M12 14.5v6.5M8.5 21h7"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 0 1 2-2H18v3"/><path d="M3.5 7.5v10.5a2 2 0 0 0 2 2h15V8.5h-15a2 2 0 0 1-2-1z"/><circle cx="16.2" cy="14.2" r="1.2"/></symbol>
+  <symbol id="i-navigation" viewBox="0 0 24 24"><path d="M3.5 11 20.5 3.5 13 20.5l-2-7.5z"/></symbol>
+  <symbol id="i-plate" viewBox="0 0 24 24"><path d="M6.5 3v6.5a2 2 0 0 0 2 2V21M10.5 3v6.5a2 2 0 0 1-2 2M8.5 3v5.5"/><path d="M16.5 21v-8.5m0 0c-1.9 0-3-2.4-3-4.8s1.1-4.7 3-4.7 3 2.3 3 4.7-1.1 4.8-3 4.8z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14.4 3h3a4.6 4.6 0 0 0 3.6 3.6v3.1a7.6 7.6 0 0 1-3.6-1.1v6.5a6.1 6.1 0 1 1-6.1-6.1h.6v3.2a2.9 2.9 0 1 0 2.5 2.9z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
 <form name="food-rating" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
   <input name="bot-field">
   <input name="dish">
@@ -60,222 +108,410 @@
 </form>
 
 <header class="site-header" id="site-header">
-  <a class="brand-link" href="#top" data-nav="top">
-    <img src="elo-logo-clean.png" alt="">
-    <span>Elo</span>
-  </a>
-  <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
-    <span></span>
-  </button>
-  <nav class="site-nav" id="site-nav" aria-label="Primary">
-    <a href="#top" data-nav="top">Home</a>
-    <a href="#about" data-nav="about">About</a>
-    <a href="#menu" data-nav="menu">Menu</a>
-    <a href="#gallery" data-nav="gallery">Gallery</a>
-    <a href="#contact" data-nav="contact">Contact</a>
-  </nav>
-  <button class="theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
-    <span class="theme-track" aria-hidden="true">
-      <span class="theme-sun"></span>
-      <span class="theme-moon"></span>
-      <span class="theme-knob"></span>
-    </span>
-  </button>
-  <a class="order-cta" href="order.html">Order Online</a>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Elo Restaurant, back to top">
+      <img src="img/logo-220.png" width="220" height="119" alt="Elo Restaurant">
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="#story" data-nav="story">Our story</a>
+      <a href="#menu" data-nav="menu">Menu</a>
+      <a href="#gallery" data-nav="gallery">Gallery</a>
+      <a href="#visit" data-nav="visit">Visit</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+251909499994" data-tel="0">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        <span data-tel-text="0">0909499994</span>
+      </a>
+      <button class="theme-switch" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="ts-icons" aria-hidden="true"><svg class="icon"><use href="#i-sun"/></svg><svg class="icon"><use href="#i-moon"/></svg></span>
+        <span class="ts-knob" aria-hidden="true"></span>
+      </button>
+      <a class="btn btn-primary header-cta" href="order.html">Order online</a>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
+    </div>
+  </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <img class="hero-logo" src="elo-logo-clean.png" alt="Elo Restaurant">
-    <div class="hero-rule" aria-hidden="true"></div>
-    <h1>Ethiopian dining in Kazanchis</h1>
-    <p class="lede">Fire-grilled kurt, kitfo, fasting plates, and a full drinks list — prepared for the table or delivered across Addis.</p>
-    <div class="hero-actions home-actions">
-      <a class="btn-primary" href="#menu">View Menu</a>
-      <a class="btn-ghost phone" data-slot="0" href="tel:+251909499994">Call 0909499994</a>
-    </div>
-  </div>
-  <a class="hero-scroll" href="#about">Scroll</a>
-</section>
-
-<section class="band" id="about">
-  <div class="band-inner">
-    <div class="about-grid reveal">
-      <div class="about-copy">
-        <p class="band-kicker">Our story</p>
-        <h2 class="band-title">A modern Ethiopian table</h2>
-        <p class="band-lede">Elo Restaurant brings the heat of Kazanchis cuisine to a polished dining room near Urael — where meat is cut to order, fasting plates stay true, and hospitality comes first.</p>
-        <p>We cook for lunch crowds and late dinners alike: shekla and gas light by the kilo, kitfo and firfir for everyday cravings, and yetsom plates when the calendar calls for fasting.</p>
-        <p>Order for delivery, stop in for the full plate experience, or browse photos of dishes before you choose.</p>
-        <div class="about-points">
-          <article>
-            <h3>Kazanchis roots</h3>
-            <p>Near Urael church and Sport Park — easy to find, easy to return to.</p>
-          </article>
-          <article>
-            <h3>Regular &amp; fasting</h3>
-            <p>A full meat menu beside careful yetsom dishes, priced clearly in birr.</p>
-          </article>
-          <article>
-            <h3>Delivery ready</h3>
-            <p>Add to cart, share your pin, and we bring Elo to your door.</p>
-          </article>
-          <article>
-            <h3>Drinks list</h3>
-            <p>Spirits, beer, and soft drinks to round out the meal.</p>
-          </article>
-        </div>
-      </div>
-      <div class="about-visual" role="img" aria-label="Elo special kitfo"></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="menu">
-  <div class="band-inner">
-    <div class="menu-head reveal">
-      <p class="band-kicker">The list</p>
-      <h2 class="band-title">Menu</h2>
-      <p class="band-lede">The same food and drinks list as our printed menu, with prices in birr. Nothing is added from here.</p>
-    </div>
-    <div class="book-switch" role="tablist" aria-label="Menu pages">
-      <button type="button" data-book="food" aria-pressed="true">Food</button>
-      <button type="button" data-book="drinks" aria-pressed="false">Drinks</button>
-    </div>
-    <div class="menu-book" id="book-food"></div>
-    <div class="menu-book" id="book-drinks" hidden></div>
-    <p class="book-order"><a class="btn-primary" href="order.html">Order Online</a></p>
-  </div>
-</section>
-
-<section class="band" id="gallery">
-  <div class="band-inner reveal">
-    <p class="band-kicker">Atmosphere</p>
-    <h2 class="band-title">Gallery</h2>
-    <p class="band-lede">Moments from Elo — plates, service, and the room. Tap to open.</p>
-    <div class="home-media" id="home-media" hidden>
-      <div class="home-media-filters" role="group" aria-label="Gallery filters">
-        <button type="button" data-media-filter="all" aria-pressed="true">All</button>
-        <button type="button" data-media-filter="photo" aria-pressed="false">Photos</button>
-        <button type="button" data-media-filter="video" aria-pressed="false">Videos</button>
-      </div>
-      <div class="home-gallery" id="home-gallery"></div>
-      <p class="home-gallery-empty" id="home-gallery-empty" hidden>No items in this view yet.</p>
-    </div>
-    <div class="dish-mosaic" aria-label="Signature dishes">
-      <img src="photos/gas-light.jpg" alt="Gas Light" loading="lazy">
-      <img src="photos/special-kitfo.jpg" alt="Special Kitfo" loading="lazy">
-      <img src="photos/shekla.jpg" alt="Shekla" loading="lazy">
-      <img src="photos/combo.jpg" alt="Elo Special Combo" loading="lazy">
-      <img src="photos/yetsom-combo.jpg" alt="Yetsom Combo" loading="lazy">
-      <img src="photos/dulet.jpg" alt="Dulet" loading="lazy">
-      <img src="photos/tibs-firfir.jpg" alt="Tibs Firfir" loading="lazy">
-      <img src="photos/gomen-kitfo.jpg" alt="Gomen Kitfo" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="band" id="contact">
-  <div class="band-inner reveal">
-    <p class="band-kicker">Visit &amp; order</p>
-    <h2 class="band-title">Contact</h2>
-    <p class="band-lede">Call for delivery, find us in Kazanchis, or follow Elo on TikTok.</p>
-    <div class="contact-grid">
-      <ul class="contact-list">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-          <div>
-            <strong>Address</strong>
-            <a class="addr" href="https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8?g_st=ic" target="_blank" rel="noopener">
-              <span class="am home-address">አድራሻ: ካሳንቺስ ዑራኤል ቤ/ክ ፊት ለፊት ስፖርት ፓርክ አጠገብ</span>
-            </a>
-          </div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
-          <div>
-            <strong>Phones</strong>
-            <a class="phone" data-slot="0" href="tel:+251909499994">0909499994</a><br>
-            <a class="phone" data-slot="1" href="tel:+251963824782">096 382 4782</a>
-          </div>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-          <div>
-            <strong>Delivery</strong>
-            <span>Order online from the menu — delivery fee shown at checkout. Prices in birr.</span>
-          </div>
-        </li>
-      </ul>
-      <div class="hours-box">
-        <h3>Opening hours</h3>
-        <div class="row"><span>Monday – Sunday</span><span>Open daily</span></div>
-        <div class="row"><span>Kitchen</span><span>Lunch &amp; dinner</span></div>
-        <div class="row"><span>Delivery</span><span>Call or order online</span></div>
-        <p style="margin-top:16px">For the freshest plate, call ahead on busy evenings. We are happy to guide you through regular and fasting options.</p>
-        <p style="margin-top:14px">
-          <a class="btn-primary" href="order.html" style="width:100%">Order Online</a>
-        </p>
-      </div>
-    </div>
-    <div class="map-embed">
-      <iframe title="Elo Restaurant on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kazanchis%20Urael%20Addis%20Ababa&z=15&output=embed"></iframe>
-    </div>
-  </div>
-</section>
-
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <img src="elo-logo-clean.png" alt="Elo Restaurant">
-      <p>Premium Ethiopian dining in Kazanchis — kurt, kitfo, fasting plates, and drinks, for the table or delivery.</p>
-    </div>
-    <div>
-      <h3>Explore</h3>
-      <ul>
-        <li><a href="#top" data-nav="top">Home</a></li>
-        <li><a href="#about" data-nav="about">About</a></li>
-        <li><a href="#menu" data-nav="menu">Menu</a></li>
-        <li><a href="#gallery" data-nav="gallery">Gallery</a></li>
-        <li><a href="#contact" data-nav="contact">Contact</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Visit</h3>
-      <ul>
-        <li><a class="addr" href="https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8?g_st=ic" target="_blank" rel="noopener"><span class="am">Kazanchis · Urael</span></a></li>
-        <li><a class="phone" data-slot="0" href="tel:+251909499994">0909499994</a></li>
-        <li><a class="phone" data-slot="1" href="tel:+251963824782">096 382 4782</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Social</h3>
-      <a class="tik" href="https://www.tiktok.com/@sheger_kurt" target="_blank" rel="noopener">
-        <img src="tiktok.png" alt="TikTok QR code">
-        <span><b>TikTok</b><em>@sheger_kurt</em></span>
-      </a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>© <span id="year"></span> Elo Restaurant. All rights reserved.</p>
-    <p>Prices in birr · <a class="staff" href="admin.html">Staff</a></p>
-  </div>
-</footer>
-
-<div class="home-lightbox" id="home-lightbox" hidden>
-  <div class="home-lightbox-card">
-    <button class="home-lightbox-x" type="button" id="home-lightbox-x" aria-label="Close">×</button>
-    <div id="home-lightbox-media"></div>
-    <p id="home-lightbox-caption"></p>
+<div class="mnav" id="mnav" aria-label="Site menu">
+  <nav aria-label="Mobile">
+    <a href="#story" data-nav="story">Our story <span class="am" lang="am">ታሪካችን</span></a>
+    <a href="#menu" data-nav="menu">Menu <span class="am" lang="am">ምናሌ</span></a>
+    <a href="#gallery" data-nav="gallery">Gallery <span class="am" lang="am">ፎቶዎች</span></a>
+    <a href="#visit" data-nav="visit">Visit <span class="am" lang="am">አድራሻ</span></a>
+    <a href="order.html">Order online <span class="am" lang="am">ይዘዙ</span></a>
+  </nav>
+  <div class="mnav-foot">
+    <a class="btn btn-primary btn-lg btn-block" href="order.html"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Order delivery</a>
+    <a class="btn btn-light btn-lg btn-block" href="tel:+251909499994" data-tel="0"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span data-tel-text="0">0909499994</span></a>
+    <p>Kazanchis, across from Urael Church · Open daily</p>
   </div>
 </div>
 
-<script>
-  document.getElementById("year").textContent = String(new Date().getFullYear());
-</script>
-<script src="js/menu.js?v=20261125d"></script>
-<script src="js/order.js?v=20261125f"></script>
-<script src="js/app.js?v=20261125d"></script>
+<main id="main">
+  <!-- Hero -->
+  <section class="hero is-dark grain" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-greet rise"><span class="am" lang="am">እንኳን ደህና መጡ</span><i aria-hidden="true"></i><span>Kazanchis · Addis Ababa</span></p>
+        <h1 class="hero-title rise rise-2">Where Addis gathers <em>to feast.</em></h1>
+        <p class="hero-lede rise rise-3">Fresh kurt cut to order, kitfo warmed in spiced butter, honest fasting plates and a full bar — served at our table in Kazanchis or delivered to your door.</p>
+        <div class="hero-ctas rise rise-4">
+          <a class="btn btn-primary btn-lg" href="order.html"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Order delivery</a>
+          <a class="btn btn-light btn-lg" href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Explore the menu</a>
+        </div>
+        <a class="fast-note rise rise-5" id="fast-note" href="#menu" data-open-tab="fasting" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+          <span id="fast-note-text"></span>
+        </a>
+        <ul class="hero-meta rise rise-5">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>Open daily</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg><span>Delivery <span data-fee>100</span>&nbsp;ETB</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:+251909499994" data-tel="0" data-tel-text="0">0909499994</a></li>
+        </ul>
+      </div>
+
+      <div class="hero-art rise rise-3">
+        <div class="arch-frame" aria-hidden="true"></div>
+        <div class="arch">
+          <img src="img/dining-room.jpg" width="675" height="900" alt="Elo's dining room at dusk: a rose on a dark table beside the glass wall" fetchpriority="high">
+        </div>
+        <div class="spin-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="badge-ring" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+            <text><textPath href="#badge-ring" textLength="280" lengthAdjust="spacing">ELO RESTAURANT · KAZANCHIS · ADDIS ABABA ·</textPath></text>
+          </svg>
+          <span class="spin-core"><svg class="icon"><use href="#i-plate"/></svg></span>
+        </div>
+        <button class="hero-dish" type="button" id="hero-dish" data-dish="special-kitfo" hidden>
+          <img src="photos/special-kitfo.jpg" width="58" height="58" alt="">
+          <span>
+            <small>Signature</small>
+            <strong id="hero-dish-name">Special Kitfo</strong>
+            <span id="hero-dish-price"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <a class="hero-scroll" href="#story" aria-label="Scroll to our story"><span>Scroll</span><i aria-hidden="true"></i></a>
+    <div class="tibeb" aria-hidden="true"></div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee" aria-label="Some of our dishes">
+    <div class="marquee-track">
+      <ul>
+        <li>Kurt <span class="am" lang="am">ቁርጥ</span></li>
+        <li>Special Kitfo <span class="am" lang="am">ስፔሻል ክትፎ</span></li>
+        <li>Shekla Tibs <span class="am" lang="am">ሸክላ</span></li>
+        <li>Gas Light <span class="am" lang="am">ጋዝ ላይት</span></li>
+        <li>Tibs Firfir <span class="am" lang="am">ጥብስ ፍርፍር</span></li>
+        <li>Dulet <span class="am" lang="am">ዱለት</span></li>
+        <li>Yetsom Combo <span class="am" lang="am">የፆም ኮምቦ</span></li>
+        <li>Shiro <span class="am" lang="am">ሽሮ</span></li>
+        <li>Gomen Kitfo <span class="am" lang="am">ጎመን ክትፎ</span></li>
+        <li>Quanta Firfir <span class="am" lang="am">ቋንጣ ፍርፍር</span></li>
+      </ul>
+      <ul aria-hidden="true">
+        <li>Kurt <span class="am" lang="am">ቁርጥ</span></li>
+        <li>Special Kitfo <span class="am" lang="am">ስፔሻል ክትፎ</span></li>
+        <li>Shekla Tibs <span class="am" lang="am">ሸክላ</span></li>
+        <li>Gas Light <span class="am" lang="am">ጋዝ ላይት</span></li>
+        <li>Tibs Firfir <span class="am" lang="am">ጥብስ ፍርፍር</span></li>
+        <li>Dulet <span class="am" lang="am">ዱለት</span></li>
+        <li>Yetsom Combo <span class="am" lang="am">የፆም ኮምቦ</span></li>
+        <li>Shiro <span class="am" lang="am">ሽሮ</span></li>
+        <li>Gomen Kitfo <span class="am" lang="am">ጎመን ክትፎ</span></li>
+        <li>Quanta Firfir <span class="am" lang="am">ቋንጣ ፍርፍር</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Story -->
+  <section class="section" id="story">
+    <div class="wrap">
+      <div class="story-grid">
+        <div class="story-copy reveal">
+          <p class="kicker">Our story</p>
+          <h2 class="h-section">Rooted in Kazanchis. <em>Cooked with fire, butter and patience.</em></h2>
+          <p class="lede">Elo is a modern Ethiopian dining room across from Urael Church, beside Sport Park — made for long lunches, late dinners and meals worth sharing.</p>
+          <div class="body">
+            <p>Our kitchen keeps to the classics: kurt and shekla by the kilo, kitfo minced fresh and dressed in niter kibbeh and mitmita, firfir for the morning after, and yetsom plates that treat fasting days with real care.</p>
+            <p>Join us for the full table, or let us bring it to you — the same menu, delivered across Addis for a flat <span data-fee>100</span> ETB.</p>
+          </div>
+          <p class="story-sign"><span>Welcome to the table.</span><span class="am" lang="am">ቤትዎ ነው</span></p>
+        </div>
+        <div class="story-art reveal reveal-d1">
+          <figure class="frame frame--a">
+            <img src="photos/combo.jpg" width="395" height="312" alt="The Elo Special Combo platter" loading="lazy">
+            <figcaption><b>Above</b>The Elo Special Combo, made for sharing.</figcaption>
+          </figure>
+          <figure class="frame frame--b">
+            <img src="photos/yetsom-combo.jpg" width="358" height="207" alt="Yetsom combo, an assortment of fasting dishes on injera" loading="lazy">
+            <figcaption><b>Right</b>Yetsom combo — a fasting spread on injera.</figcaption>
+          </figure>
+          <div class="story-seal" aria-hidden="true"><span><b class="am">ኤሎ</b>Kazanchis</span></div>
+        </div>
+      </div>
+
+      <div class="pillars reveal">
+        <article class="pillar">
+          <svg class="icon" aria-hidden="true"><use href="#i-knife"/></svg>
+          <h3>Cut to order</h3>
+          <p>Kurt, shekla and gas light, sold by the kilo, half or quarter.</p>
+        </article>
+        <article class="pillar">
+          <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
+          <h3>Fasting, done right</h3>
+          <p>A full yetsom menu — shiro, tegabino, gomen and beyaynetu.</p>
+        </article>
+        <article class="pillar">
+          <svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg>
+          <h3>Delivered across Addis</h3>
+          <p>Order online, share your pin, pay cash or Telebirr.</p>
+        </article>
+        <article class="pillar">
+          <svg class="icon" aria-hidden="true"><use href="#i-glass"/></svg>
+          <h3>A proper bar</h3>
+          <p>From Black Label to Awash Tekeshimo, beer and soft drinks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signatures -->
+  <section class="section is-dark grain" id="signatures" aria-labelledby="sig-title">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="kicker">House signatures</p>
+          <h2 class="h-section" id="sig-title">The plates we're <em>proudest of.</em></h2>
+        </div>
+        <a class="link-arrow" href="#menu">See the full menu <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <div class="sig-grid" id="sig-grid"></div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="section section--alt" id="menu" aria-labelledby="menu-title">
+    <div class="wrap">
+      <div class="section-head section-head--center reveal">
+        <p class="kicker kicker--center">The menu · <span class="am" lang="am">ምናሌ</span></p>
+        <h2 class="h-section" id="menu-title">Ethiopian classics, <em>priced in birr.</em></h2>
+        <p class="lede">The same list as our printed menu. Tap any dish for photos and sizes, or go straight to online ordering.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="tabs" role="tablist" aria-label="Menu sections" id="menu-tabs"></div>
+        <label class="search">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">Search the menu</span>
+          <input type="search" id="menu-q" placeholder="Search dishes or drinks" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="search-clear" id="menu-q-clear" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </label>
+      </div>
+      <p class="menu-note" id="menu-note" hidden></p>
+      <div id="menu-panels" aria-live="polite"></div>
+
+      <div class="menu-cta grain reveal">
+        <div>
+          <h3>Hungry already?</h3>
+          <p>Order the full menu for delivery in a few taps.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-primary btn-lg" href="order.html"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Order online</a>
+          <a class="btn btn-light btn-lg" href="tel:+251909499994" data-tel="0"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call to order</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Delivery steps -->
+  <section class="steps-band grain" id="delivery" aria-labelledby="steps-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Delivery</p>
+        <h2 class="h-section" id="steps-title">Elo at home, <em>in three steps.</em></h2>
+        <p class="lede">Order from the full menu online. A flat <span data-fee>100</span> ETB delivery fee, and you pay cash or Telebirr.</p>
+      </div>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>
+          <h3>Choose your dishes</h3>
+          <p>Pick plates and drinks, choose sizes and adjust quantities in your basket.</p>
+        </li>
+        <li class="step reveal reveal-d1">
+          <span class="step-num">02</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+          <h3>Share your location</h3>
+          <p>Add your address and share your pin with one tap, so the driver finds you faster.</p>
+        </li>
+        <li class="step reveal reveal-d2">
+          <span class="step-num">03</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-wallet"/></svg>
+          <h3>Pay your way</h3>
+          <p>Cash on delivery, or Telebirr with a quick screenshot. Then follow your order status.</p>
+        </li>
+      </ol>
+      <div class="steps-cta reveal">
+        <a class="btn btn-gold btn-lg" href="order.html">Start your order <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <p>Prefer to call? <a href="tel:+251909499994" data-tel="0" data-tel-text="0">0909499994</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section is-dark grain" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="section-head section-head--split reveal">
+        <div>
+          <p class="kicker">Gallery</p>
+          <h2 class="h-section" id="gallery-title">Inside <em>Elo.</em></h2>
+          <p class="lede">The room, the kitchen and the plates, straight from our phones. Tap any picture or video to open it.</p>
+        </div>
+        <div class="gal-filters" role="group" aria-label="Filter the gallery" id="gal-filters" hidden>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-filter="photo" aria-pressed="false">Photos</button>
+          <button class="chip" type="button" data-filter="video" aria-pressed="false">Videos</button>
+        </div>
+      </div>
+      <div class="gal-grid" id="gal-grid"></div>
+      <p class="gal-empty" id="gal-empty" hidden>Nothing here yet.</p>
+      <div class="mosaic" id="gal-fallback" hidden>
+        <img src="photos/gas-light.jpg" alt="Gas Light" loading="lazy" width="335" height="266">
+        <img src="photos/special-kitfo.jpg" alt="Special Kitfo" loading="lazy" width="347" height="317">
+        <img src="photos/shekla.jpg" alt="Shekla" loading="lazy" width="339" height="240">
+        <img src="photos/combo.jpg" alt="Elo Special Combo" loading="lazy" width="395" height="312">
+        <img src="photos/yetsom-combo.jpg" alt="Yetsom Combo" loading="lazy" width="358" height="207">
+        <img src="photos/dulet.jpg" alt="Dulet" loading="lazy" width="385" height="253">
+        <img src="photos/tibs-firfir.jpg" alt="Tibs Firfir" loading="lazy" width="388" height="274">
+        <img src="photos/gomen-kitfo.jpg" alt="Gomen Kitfo" loading="lazy" width="317" height="245">
+      </div>
+      <a class="follow-card reveal" href="https://www.tiktok.com/@sheger_kurt" data-tiktok target="_blank" rel="noopener">
+        <img src="tiktok.png" width="84" height="84" alt="QR code for Elo on TikTok" loading="lazy">
+        <div>
+          <strong>Follow us on TikTok</strong>
+          <span><span data-tiktok-text>@sheger_kurt</span> · new dishes and nights at Elo</span>
+        </div>
+        <span class="link-arrow">Open TikTok <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="section" id="visit" aria-labelledby="visit-title">
+    <div class="wrap visit-grid">
+      <div class="reveal">
+        <p class="kicker">Visit us</p>
+        <h2 class="h-section" id="visit-title">Find us in <em>Kazanchis.</em></h2>
+        <p class="lede">Across from Urael Church, next to Sport Park. Walk in for the full table, or call ahead on busy evenings.</p>
+        <ul class="info-list">
+          <li class="info-item">
+            <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <div>
+              <h3>Address</h3>
+              <a href="https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8?g_st=ic" data-maps target="_blank" rel="noopener">
+                <span class="am" lang="am" data-address>አድራሻ: ካሳንቺስ ዑራኤል ቤ/ክ ፊት ለፊት ስፖርት ፓርክ አጠገብ</span>
+                <span class="sub">Kazanchis, opposite Urael Church, next to Sport Park · Addis Ababa</span>
+              </a>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <div>
+              <h3>Phone</h3>
+              <p class="info-phones">
+                <a href="tel:+251909499994" data-tel="0" data-tel-text="0">0909499994</a>
+                <a href="tel:+251963824782" data-tel="1" data-tel-text="1">096 382 4782</a>
+              </p>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></span>
+            <div>
+              <h3>Hours</h3>
+              <p>Open daily · lunch &amp; dinner</p>
+              <span class="sub">For the freshest plate, call ahead on busy evenings.</span>
+            </div>
+          </li>
+          <li class="info-item">
+            <span class="info-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
+            <div>
+              <h3>Delivery</h3>
+              <p>Across Addis · <span data-fee>100</span> ETB fee</p>
+              <span class="sub">Pay cash on delivery or with Telebirr.</span>
+            </div>
+          </li>
+        </ul>
+        <div class="visit-ctas">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8?g_st=ic" data-maps target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-navigation"/></svg>Get directions</a>
+          <a class="btn btn-outline" href="tel:+251909499994" data-tel="0"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a>
+        </div>
+      </div>
+      <div class="map-frame reveal reveal-d1">
+        <iframe title="Map of Elo Restaurant in Kazanchis, Addis Ababa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Kazanchis%20Urael%20Addis%20Ababa&amp;z=15&amp;output=embed"></iframe>
+        <a class="map-pin" href="https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8?g_st=ic" data-maps target="_blank" rel="noopener">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <span>Elo Restaurant<small>Open in Google Maps</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer is-dark grain">
+  <div class="tibeb tibeb--fade" aria-hidden="true" style="position:absolute;top:0;left:0;right:0"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="img/logo-520.png" width="520" height="282" alt="Elo Restaurant" loading="lazy">
+        <p>Modern Ethiopian dining in Kazanchis — kurt, kitfo, fasting plates and a full bar, at the table or delivered across Addis.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Order</h3>
+        <ul>
+          <li><a href="order.html">Order online</a></li>
+          <li><a href="tel:+251909499994" data-tel="0" data-tel-text="0">0909499994</a></li>
+          <li><a href="tel:+251963824782" data-tel="1" data-tel-text="1">096 382 4782</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Follow</h3>
+        <a class="foot-qr" href="https://www.tiktok.com/@sheger_kurt" data-tiktok target="_blank" rel="noopener">
+          <img src="tiktok.png" width="72" height="72" alt="TikTok QR code" loading="lazy">
+          <span><b>TikTok</b><em data-tiktok-text>@sheger_kurt</em></span>
+        </a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© <span data-year>2026</span> Elo Restaurant · Kazanchis, Addis Ababa</p>
+      <p>Prices in Ethiopian birr · <a href="admin.html">Staff</a></p>
+    </div>
+  </div>
+</footer>
+
+<nav class="action-bar" id="action-bar" aria-label="Quick actions">
+  <a href="tel:+251909499994" data-tel="0"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="#menu"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Menu</a>
+  <a href="https://maps.app.goo.gl/qZxyPVoW5e4ZdFVg8?g_st=ic" data-maps target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-navigation"/></svg>Directions</a>
+  <a class="primary" href="order.html"><svg class="icon" aria-hidden="true"><use href="#i-bag"/></svg>Order now</a>
+</nav>
+
+<button class="to-top" type="button" id="to-top" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+
+<script src="js/menu.js?v=20261205b"></script>
+<script src="js/site.js?v=20261205b"></script>
+<script src="js/home.js?v=20261205b"></script>
 </body>
 </html>

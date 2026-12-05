@@ -155,12 +155,29 @@
     return id;
   }
 
-  function priceLabel(item) {
+  function priceChips(item) {
+    var wrap = document.createElement("p");
+    wrap.className = "chips";
     var lines = item.sizes || item.rows;
-    if (lines && lines.length) {
-      return lines.map(function (line) { return line.name + " " + line.price; }).join(" · ");
+    function chip(label, price) {
+      var node = document.createElement("span");
+      node.className = "chip";
+      if (label) {
+        var size = document.createElement("span");
+        size.textContent = label;
+        node.appendChild(size);
+      }
+      var amount = document.createElement("b");
+      amount.textContent = price ? price + " ETB" : "No price";
+      node.appendChild(amount);
+      wrap.appendChild(node);
     }
-    return item.price || "No price";
+    if (lines && lines.length) {
+      lines.forEach(function (line) { chip(line.name, line.price); });
+    } else {
+      chip("", item.price);
+    }
+    return wrap;
   }
 
   function usable(data) {
@@ -506,20 +523,28 @@
 
   function itemRow(item, index, kind) {
     var row = document.createElement("div");
-    row.className = "row";
+    row.className = "row item-row" + (item.available === false ? " is-hidden" : "");
+    var main = document.createElement("div");
+    main.className = "ir-main";
     var title = document.createElement("strong");
+    title.className = "ir-name";
     title.textContent = item.name || "New item";
-    if (item.am) title.textContent += " " + item.am;
-    row.appendChild(title);
+    if (item.am) {
+      var am = document.createElement("span");
+      am.className = "am";
+      am.lang = "am";
+      am.textContent = item.am;
+      title.appendChild(am);
+    }
+    main.appendChild(title);
     if (item.available === false) {
       var off = document.createElement("div");
       off.className = "off";
       off.textContent = "Hidden from customers";
-      row.appendChild(off);
+      main.appendChild(off);
     }
-    var prices = document.createElement("p");
-    prices.textContent = priceLabel(item);
-    row.appendChild(prices);
+    main.appendChild(priceChips(item));
+    row.appendChild(main);
     var actions = document.createElement("div");
     actions.className = "row-actions";
     actions.appendChild(button("Change", "edit", index, kind));
@@ -614,7 +639,7 @@
       return order.status === "done" || order.status === "cancelled";
     });
     var bar = document.createElement("div");
-    bar.className = "row-actions";
+    bar.className = "row-actions order-views";
     var openBtn = button("Orders to make (" + openOrders.length + ")", "order-view", null, "open", orderView === "open" ? "" : "ghost");
     var pastBtn = button("Finished and cancelled (" + pastOrders.length + ")", "order-view", null, "past", orderView === "past" ? "" : "ghost");
     openBtn.setAttribute("aria-pressed", orderView === "open" ? "true" : "false");
@@ -634,10 +659,12 @@
     }
     showing.forEach(function (order) {
       var card = document.createElement("article");
-      card.className = "order-card" + (order.status === "new" ? " new" : "") + (order.status === "cancelled" ? " cancelled" : "");
+      var state = ["new", "accepted", "done", "cancelled"].indexOf(order.status) >= 0 ? order.status : "new";
+      card.className = "order-card status-" + state + (state === "new" ? " new" : "") + (state === "cancelled" ? " cancelled" : "");
       var title = document.createElement("h3");
-      title.innerHTML = "Order " + esc(order.id) + " — " +
-        (order.status === "cancelled" ? "<span class='cancelled'>Cancelled</span>" : esc(orderWords(order.status)));
+      title.className = "oc-head";
+      title.innerHTML = "<span class='oc-num'>Order #" + esc(order.id) + "</span>" +
+        "<span class='oc-pill'>" + esc(orderWords(order.status)) + "</span>";
       card.appendChild(title);
       var meta = document.createElement("div");
       meta.className = "meta";
@@ -684,16 +711,21 @@
       var list = document.createElement("ul");
       (order.items || []).forEach(function (item) {
         var li = document.createElement("li");
-        li.textContent = item.qty + " × " + item.name + (item.size ? " (" + item.size + ")" : "") + " — " + formatMoney(item.price * item.qty);
+        var what = document.createElement("span");
+        what.textContent = item.qty + " × " + item.name + (item.size ? " (" + item.size + ")" : "");
+        var cost = document.createElement("b");
+        cost.textContent = formatMoney(item.price * item.qty);
+        li.appendChild(what);
+        li.appendChild(cost);
         list.appendChild(li);
       });
       card.appendChild(list);
       var money = document.createElement("div");
       money.className = "money";
       money.innerHTML =
-        "<div>Food: " + formatMoney(order.foodTotal) + "</div>" +
-        "<div>Delivery fee: " + formatMoney(order.deliveryFee) + "</div>" +
-        "<div><strong>Customer pays: " + formatMoney(order.total) + "</strong></div>";
+        "<div><span>Food</span><span>" + esc(formatMoney(order.foodTotal)) + "</span></div>" +
+        "<div><span>Delivery fee</span><span>" + esc(formatMoney(order.deliveryFee)) + "</span></div>" +
+        "<div class='total'><strong>Customer pays</strong><strong>" + esc(formatMoney(order.total)) + "</strong></div>";
       card.appendChild(money);
       var actions = document.createElement("div");
       actions.className = "row-actions";
@@ -808,7 +840,7 @@
 
     draft.home.media.forEach(function (item, index) {
       var row = document.createElement("div");
-      row.className = "row";
+      row.className = "row media-row";
       var preview;
       if (item.type === "video") {
         preview = document.createElement("video");
@@ -825,7 +857,7 @@
       }
       row.appendChild(preview);
       var meta = document.createElement("div");
-      meta.style.flex = "1";
+      meta.className = "media-meta";
       meta.innerHTML = "<strong>" + (item.type === "video" ? "Video" : "Photo") + "</strong>" +
         (item.caption ? "<p class='muted'>" + esc(item.caption) + "</p>" : "<p class='muted'>No caption</p>");
       row.appendChild(meta);

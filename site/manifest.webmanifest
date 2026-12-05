@@ -1,0 +1,19 @@
+{
+  "name": "Elo Restaurant",
+  "short_name": "Elo",
+  "description": "Ethiopian restaurant in Kazanchis, Addis Ababa. See the menu and order delivery.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#120d0b",
+  "theme_color": "#120d0b",
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Order delivery", "url": "/order.html", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Menu", "url": "/#menu", "icons": [{ "src": "/img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

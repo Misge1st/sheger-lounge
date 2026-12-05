@@ -530,6 +530,9 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/orders":
             self.place_order()
             return
+        if path == "/api/orders/status":
+            self.order_status()
+            return
         self.send_error(404)
 
     def do_PUT(self):
@@ -646,6 +649,43 @@ class Handler(SimpleHTTPRequestHandler):
             data["orders"] = data["orders"][:300]
             save_json(ORDERS_FILE, data)
         self._json(200, {"ok": True, "id": order["id"]})
+
+    def order_status(self):
+        """Let a customer follow their own order: the number and phone must match."""
+        raw = self._read(4000)
+        if raw is None:
+            self._json(413, {"error": "too large"})
+            return
+        try:
+            body = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            body = {}
+        if not isinstance(body, dict):
+            body = {}
+        try:
+            order_id = int(body.get("id") or 0)
+        except (TypeError, ValueError):
+            order_id = 0
+        phone = re.sub(r"\D", "", str(body.get("phone") or ""))[-9:]
+        if not order_id or len(phone) < 9:
+            self._json(400, {"error": "Add the order number and phone number."})
+            return
+        with LOCK:
+            data = load_orders()
+        order = next((row for row in data["orders"] if row.get("id") == order_id), None)
+        saved = ""
+        if order:
+            saved = re.sub(r"\D", "", str((order.get("customer") or {}).get("phone") or ""))[-9:]
+        if not order or saved != phone:
+            self._json(404, {"error": "We could not find that order."})
+            return
+        self._json(200, {
+            "id": order["id"],
+            "status": order.get("status"),
+            "createdAt": order.get("createdAt"),
+            "total": order.get("total"),
+            "items": sum(int(row.get("qty") or 0) for row in order.get("items") or []),
+        })
 
     def login(self):
         raw = self._read(400)
